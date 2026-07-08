@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Summer Atelier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="sheet">
+    <header class="header">
+      <div class="art">🏛</div>
+      <div class="title-block">
+        <h1 contenteditable="true">THE SUMMER ATELIER</h1>
+        <p contenteditable="true">YAZ DÖNEMİ 2026</p>
+        <h2 contenteditable="true">— HAFTA 1 · ORYANTASYON HAFTASI —</h2>
+      </div>
+      <div class="art">🌿</div>
+    </header>
+
+    <section class="summary">
+      <div class="box today"><h3>BUGÜN</h3><input placeholder="__/__/____"><input placeholder="Gün"></div>
+      <div class="box mini"><h3>GÜNLÜK ALIŞKANLIKLAR</h3><div class="ring" id="dailyRing"><span>0%</span></div></div>
+      <div class="box mini"><h3>HAFTALIK ALIŞKANLIKLAR</h3><div class="ring" id="weeklyRing"><span>0%</span></div></div>
+      <div class="box mini"><h3>XP & SEVİYE</h3><strong id="xpTotal">0 XP</strong><div class="bar"><i id="xpBar"></i></div><small id="level">Seviye 1</small></div>
+      <div class="box icons"><h3>MOD DURUMU</h3><div>☻ ☺ 😐 ☹ 😴</div></div>
+      <div class="box icons"><h3>HAVA DURUMU</h3><div>☀ ☁ ☂ ❄</div></div>
+      <div class="box graph"><h3>UYKU SAATLERİ</h3><canvas id="sleepChart"></canvas></div>
+    </section>
+
+    <section class="main-grid">
+      <aside class="left-col">
+        <div class="box"><h3>GÜNLÜK ODAK</h3><textarea></textarea></div>
+        <div class="box"><h3>GÜNLÜK HEDEF</h3><div class="goal-ring" id="goalRing" data-text="0%">0%</div></div>
+      </aside>
+      <section class="middle-col">
+        <div class="box mood">
+          <h3>MOD TAKİPÇİSİ</h3>
+          <canvas id="moodChart"></canvas>
+          <div class="days"><span>Pazartesi</span><span>Salı</span><span>Çarşamba</span><span>Perşembe</span><span>Cuma</span><span>Cumartesi</span><span>Pazar</span></div>
+        </div>
+      </section>
+      <aside class="right-col"><div class="box intention"><h3>BU HAFTANIN NİYETİ</h3><textarea></textarea></div></aside>
+    </section>
+
+    <section class="habit-area">
+      <div class="box habits">
+        <h3>GÜNLÜK ALIŞKANLIKLAR</h3>
+        <table id="habitTable">
+          <thead><tr><th>Alışkanlık</th><th>Pazartesi</th><th>Salı</th><th>Çarşamba</th><th>Perşembe</th><th>Cuma</th><th>Cumartesi</th><th>Pazar</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="box progress">
+        <h3>İLERLEME</h3>
+        <table id="progressTable"><thead><tr><th>Hedef</th><th>Yapılan</th><th>%</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div class="box"><h3>MOD TAKİPÇİSİ</h3><table class="tiny"><tr><th></th><th>☻</th><th>☺</th><th>😐</th><th>☹</th><th>😴</th></tr><tr><td>P</td><td><input type="radio" name="m1"></td><td><input type="radio" name="m1"></td><td><input type="radio" name="m1"></td><td><input type="radio" name="m1"></td><td><input type="radio" name="m1"></td></tr><tr><td>S</td><td><input type="radio" name="m2"></td><td><input type="radio" name="m2"></td><td><input type="radio" name="m2"></td><td><input type="radio" name="m2"></td><td><input type="radio" name="m2"></td></tr><tr><td>Ç</td><td><input type="radio" name="m3"></td><td><input type="radio" name="m3"></td><td><input type="radio" name="m3"></td><td><input type="radio" name="m3"></td><td><input type="radio" name="m3"></td></tr><tr><td>P</td><td><input type="radio" name="m4"></td><td><input type="radio" name="m4"></td><td><input type="radio" name="m4"></td><td><input type="radio" name="m4"></td><td><input type="radio" name="m4"></td></tr><tr><td>C</td><td><input type="radio" name="m5"></td><td><input type="radio" name="m5"></td><td><input type="radio" name="m5"></td><td><input type="radio" name="m5"></td><td><input type="radio" name="m5"></td></tr><tr><td>C</td><td><input type="radio" name="m6"></td><td><input type="radio" name="m6"></td><td><input type="radio" name="m6"></td><td><input type="radio" name="m6"></td><td><input type="radio" name="m6"></td></tr><tr><td>P</td><td><input type="radio" name="m7"></td><td><input type="radio" name="m7"></td><td><input type="radio" name="m7"></td><td><input type="radio" name="m7"></td><td><input type="radio" name="m7"></td></tr></table></div>
+      <div class="box"><h3>HAFTALIK İLERLEME</h3><div class="big-ring" id="bigRing" data-text="0%">0%</div><p>Hedefin: <input class="inline" placeholder="%"></p></div>
+      <div class="box wide"><h3>HAFTALIK HEDEFLERİM</h3><table><tr><th>Hedef</th><th>Hedef %</th><th>İlerleme %</th><th>Not</th></tr><tr><td contenteditable>Revit temelleri</td><td contenteditable>100</td><td contenteditable>0</td><td contenteditable></td></tr><tr><td contenteditable>Yarışma araştırması</td><td contenteditable>100</td><td contenteditable>0</td><td contenteditable></td></tr><tr><td contenteditable>Botanik sayfası</td><td contenteditable>100</td><td contenteditable>0</td><td contenteditable></td></tr><tr><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr></table></div>
+      <div class="box wide notes"><h3>NOTLAR</h3><textarea></textarea></div>
+    </section>
+
+    <section class="cards">
+      <div class="box"><h3>OKUMA TAKİPÇİSİ</h3><label>Bu hafta okuduğum sayfa:</label><input><label>Hedefim:</label><input></div>
+      <div class="box"><h3>DİZİ / FİLM KULÜBÜ</h3><label>Bu hafta izleyeceğim:</label><input><label>İzlediklerim:</label><textarea></textarea></div>
+      <div class="box"><h3>BOTANİK GÜNLÜĞÜ</h3><label>Bu hafta keşfettiğim bitki:</label><input><label>Yer:</label><input><label>Tarih:</label><input></div>
+      <div class="box"><h3>XP & SEVİYE</h3><label>Toplam XP:</label><input id="xpInput" readonly><label>Bu hafta kazandığın XP:</label><input id="weekXpInput" readonly><label>Seviyen:</label><input id="levelInput" readonly></div>
+      <div class="box"><h3>HAFTALIK DEĞERLENDİRME</h3><label>Bu hafta en çok neyi sevdim?</label><input><label>Bu hafta ne öğrendim?</label><input><label>Geliştirmek istediğim şey?</label><input><label>Kendime notum (1-10):</label><input></div>
+    </section>
+
+    <footer contenteditable="true">“Disiplin, hayaller ile gerçekler arasındaki köprüdür.”</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
